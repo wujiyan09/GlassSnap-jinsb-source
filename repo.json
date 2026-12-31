@@ -1,6 +1,6 @@
 {
   "name": "GlassSnap Jinsb Source",
-  "description": "GlassSnap、Stage Manager 诊断，以及 Settings / Google Drive `.soft` 滚动边缘探针",
+  "description": "GlassSnap、Stage Manager 诊断，以及 Settings / Google Drive / Notes+ `.soft` 滚动边缘探针",
   "packages": [
     {
       "id": "glasssnap",
@@ -45,6 +45,17 @@
       "app": "com.google.Drive",
       "file": "packages/softedge-probe-drive-0.1.0.json",
       "sha256": "0ecd196c9fb7bfd0eb3946e8d5832208d361e2a9074d4c65ad6d9225f7e41306"
+    },
+    {
+      "id": "softedge-probe-notes-plus",
+      "name": "Soft Edge Probe (Notes+)",
+      "version": "0.1.0",
+      "author": "Cue",
+      "description": "在 Notes+ 手写笔记中将 UIScrollView 四边滚动边缘效果设为 .soft，并附带默认关闭的私有模糊样式实验开关。",
+      "section": "Diagnostics",
+      "app": "notes.singingfish",
+      "file": "packages/softedge-probe-notes-plus-0.1.0.json",
+      "sha256": "5849f57fe6d98e684275adc82b5e563e0ad38b1e33c1851d2e079f4b6128f34b"
     }
   ]
 }

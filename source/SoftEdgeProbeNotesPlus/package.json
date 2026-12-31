@@ -1,0 +1,21 @@
+{
+  "id": "softedge-probe-notes-plus",
+  "name": "Soft Edge Probe (Notes+)",
+  "version": "0.1.0",
+  "author": "Cue",
+  "description": "在 Notes+ 手写笔记中将 UIScrollView 四边滚动边缘效果设为 .soft，并附带默认关闭的私有模糊样式实验开关。",
+  "section": "Diagnostics",
+  "app": "notes.singingfish",
+  "prefs": [
+    {
+      "key": "experimentalBlurFallback",
+      "title": "实验：启用私有模糊样式恢复 (iPadOS 27.0.1)",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "kind": "note",
+      "title": "默认仅将四边滚动边缘设为公开 .soft；实验开关会尝试私有 _photosStyle / _messagesStyle（参考 SoftEdgeKit）以恢复边缘模糊。关闭开关或停用插件会尝试恢复原状；不修改工具栏底色，避免深色模式白字不可读。"
+    }
+  ]
+}
