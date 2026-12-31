@@ -1,0 +1,16 @@
+{
+  "id": "glasssnap-sm-probe",
+  "name": "GlassSnap Stage Manager Probe",
+  "version": "0.1.0",
+  "author": "Cue",
+  "description": "只读检查 Stage Manager 候选类与布局 selector；不执行吸附或修改窗口",
+  "section": "Tweaks",
+  "only": "bar",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "只读检查 Stage Manager 候选类与布局 selector；不会修改窗口布局。"
+    }
+  ],
+  "script": "// GlassSnap Stage Manager Probe 0.1.0\n// Read-only discovery for the native Stage Manager path. It installs no hooks and changes no windows.\n\nfunction isIPad() {\n  try {\n    return String(device.model).toLowerCase().indexOf(\"ipad\") !== -1;\n  } catch (_) {\n    return false;\n  }\n}\n\nfunction relevantMethodSnippets(description) {\n  const selectors = [\n    \"snapPositionToNearestEdgesIfNecessaryForSpace\",\n    \"stageAreaForSpace\",\n    \"layoutItemsForSpace\",\n    \"SBChamoisOverlappingController\",\n    \"SBContinuousExposeAutoLayoutController\"\n  ];\n  const found = [];\n  const lines = String(description).split(/\\r?\\n/);\n  for (const line of lines) {\n    if (!/snap|stageArea|layoutItems|resize|window/i.test(line)) continue;\n    const compact = line.trim();\n    if (compact && found.indexOf(compact) === -1) found.push(compact.slice(0, 320));\n    if (found.length >= 20) break;\n  }\n  if (found.length) return found;\n\n  const snippets = [];\n  for (const selector of selectors) {\n    const at = String(description).indexOf(selector);\n    if (at >= 0) snippets.push(String(description).slice(Math.max(0, at - 100), Math.min(String(description).length, at + selector.length + 120)));\n  }\n  return snippets;\n}\n\nfunction inspectClass(name) {\n  const target = cls(name);\n  if (!target) {\n    log(\"[GlassSnapSMProbe] class missing:\", name);\n    return;\n  }\n\n  try {\n    const description = String(target._shortMethodDescription());\n    const exact = [\n      \"snapPositionToNearestEdgesIfNecessaryForSpace:stageArea:configuration:\",\n      \"stageAreaForSpace:\",\n      \"layoutItemsForSpace:\"\n    ].filter(selector => description.indexOf(selector) !== -1);\n    log(\"[GlassSnapSMProbe] class present:\", name, \"known selectors:\", exact.length ? exact.join(\" | \") : \"none of the 3 reference selectors\");\n    for (const snippet of relevantMethodSnippets(description)) log(\"[GlassSnapSMProbe] method:\", name, snippet);\n  } catch (error) {\n    log(\"[GlassSnapSMProbe] class present but method listing failed:\", name, String(error));\n  }\n}\n\nfunction report() {\n  if (!isIPad()) {\n    log(\"[GlassSnapSMProbe] skipped: this package targets iPad; model:\", device.model);\n    return;\n  }\n\n  log(\"[GlassSnapSMProbe] read-only discovery; iPadOS:\", device.system, \"model:\", device.model);\n  [\n    \"SBContinuousExposeAutoLayoutController\",\n    \"SBChamoisOverlappingController\",\n    \"SBFluidSwitcherItemContainer\",\n    \"SBMainSwitcherWindow\",\n    \"SBSwitcherChamoisSettings\"\n  ].forEach(inspectClass);\n  log(\"[GlassSnapSMProbe] done; no hooks installed and no window/system state changed\");\n}\n\nafter(1, report);\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "glasssnap-sm-probe",
+  "name": "GlassSnap Stage Manager Probe",
+  "version": "0.1.0",
+  "author": "Cue",
+  "description": "只读检查 Stage Manager 候选类与布局 selector；不执行吸附或修改窗口",
+  "section": "Tweaks",
+  "only": "bar",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "只读检查 Stage Manager 候选类与布局 selector；不会修改窗口布局。"
+    }
+  ]
+}
