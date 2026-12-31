@@ -1,0 +1,15 @@
+{
+  "id": "softedge-probe-settings",
+  "name": "Soft Edge Probe (Settings)",
+  "version": "0.1.0",
+  "author": "Cue",
+  "description": "在 Settings app 内验证并将 UIScrollView 四边滚动效果设为 .soft。",
+  "section": "Diagnostics",
+  "app": "com.apple.Preferences",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "在 Jinsb 的 Apps 页选择 Settings 并注入；关闭 Settings 后效果消失。"
+    }
+  ]
+}

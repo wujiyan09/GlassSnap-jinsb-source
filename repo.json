@@ -1,6 +1,6 @@
 {
   "name": "GlassSnap Jinsb Source",
-  "description": "GlassSnap 0.1.1 MilkyWay 吸附修复版与只读 Stage Manager 诊断探针",
+  "description": "GlassSnap、Stage Manager 诊断，以及 Settings / Google Drive `.soft` 滚动边缘探针",
   "packages": [
     {
       "id": "glasssnap",
@@ -23,6 +23,28 @@
       "only": "bar",
       "file": "packages/glasssnap-sm-probe-0.1.0.json",
       "sha256": "0e3843708e6eae4e54d4938fd9f9d56a60e36dd7b4e0c238677fa2bb60935cd3"
+    },
+    {
+      "id": "softedge-probe-settings",
+      "name": "Soft Edge Probe (Settings)",
+      "version": "0.1.0",
+      "author": "Cue",
+      "description": "在 Settings app 内验证并将 UIScrollView 四边滚动效果设为 .soft。",
+      "section": "Diagnostics",
+      "app": "com.apple.Preferences",
+      "file": "packages/softedge-probe-settings-0.1.0.json",
+      "sha256": "e0cedbb5a0cf095777c320f74e0aca93be2efef92632e00170299eb1c72623d1"
+    },
+    {
+      "id": "softedge-probe-drive",
+      "name": "Soft Edge Probe (Google Drive)",
+      "version": "0.1.0",
+      "author": "Cue",
+      "description": "在 Google 云端硬盘 PDF 查看器中验证 UIScrollView 滚动边缘效果 `.soft`；不改工具栏底色。",
+      "section": "Diagnostics",
+      "app": "com.google.Drive",
+      "file": "packages/softedge-probe-drive-0.1.0.json",
+      "sha256": "0ecd196c9fb7bfd0eb3946e8d5832208d361e2a9074d4c65ad6d9225f7e41306"
     }
   ]
 }
