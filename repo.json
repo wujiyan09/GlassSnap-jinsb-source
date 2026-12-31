@@ -1,17 +1,17 @@
 {
   "name": "GlassSnap Jinsb Source",
-  "description": "GlassSnap MilkyWay 窗口吸附包与只读 Stage Manager 诊断探针",
+  "description": "GlassSnap 0.1.1 MilkyWay 吸附修复版与只读 Stage Manager 诊断探针",
   "packages": [
     {
       "id": "glasssnap",
       "name": "GlassSnap",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "Cue",
-      "description": "给 MilkyWay 窗口添加 iPad 边缘吸附、配对平铺和 Liquid Glass 标题栏。",
+      "description": "MilkyWay 窗口吸附与 Liquid Glass 标题栏；等待类加载并验证方法后安装 hooks。",
       "section": "Tweaks",
       "only": "bar",
-      "file": "packages/glasssnap-0.1.0.json",
-      "sha256": "ba633f180272445849d5cfdc787f737606a5ee12ef2fc13d5523842e46e5e6fb"
+      "file": "packages/glasssnap-0.1.1.json",
+      "sha256": "855627e3f784d783c94ea9bb4d4cf27f5b0735978c96578f45c7b25935902f97"
     },
     {
       "id": "glasssnap-sm-probe",

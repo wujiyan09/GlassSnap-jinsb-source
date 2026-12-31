@@ -1,0 +1,15 @@
+{
+  "id": "glasssnap",
+  "name": "GlassSnap",
+  "version": "0.1.1",
+  "author": "Cue",
+  "description": "MilkyWay 窗口吸附与 Liquid Glass 标题栏；等待类加载并验证方法后安装 hooks。",
+  "section": "Tweaks",
+  "only": "bar",
+  "prefs": [
+    { "key": "snap", "title": "拖动时贴边吸附", "kind": "switch", "default": true },
+    { "key": "snapDistance", "title": "吸附距离", "kind": "slider", "min": 12, "max": 64, "step": 4, "default": 28 },
+    { "key": "autoTilePair", "title": "左右半屏自动配对", "kind": "switch", "default": false },
+    { "key": "glass", "title": "Liquid Glass 标题栏效果", "kind": "switch", "default": true }
+  ]
+}

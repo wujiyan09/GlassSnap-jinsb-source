@@ -1,0 +1,1 @@
+GlassSnap 是 Jinsb 的 JavaScript source tweak，要求 SpringBoard 中已加载 MilkyWay（`MWWindowView`）。将此 tweak 文件夹与 source.json 一起放入 Jinsb source 目录并按 Jinsb source template 发布。
