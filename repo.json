@@ -1,17 +1,28 @@
 {
- "name": "GlassSnap",
- "description": "适配 Jinsb + MilkyWay 的 iPad 窗口吸附与 Liquid Glass 标题栏",
- "packages": [
-  {
-   "id": "glasssnap",
-   "name": "GlassSnap",
-   "version": "0.1.0",
-   "author": "Cue",
-   "description": "给 MilkyWay 窗口添加 iPad 边缘吸附、配对平铺和 Liquid Glass 标题栏。",
-   "section": "Tweaks",
-   "only": "bar",
-   "file": "packages/glasssnap-0.1.0.json",
-   "sha256": "ba633f180272445849d5cfdc787f737606a5ee12ef2fc13d5523842e46e5e6fb"
-  }
- ]
+  "name": "GlassSnap Jinsb Source",
+  "description": "GlassSnap MilkyWay 窗口吸附包与只读 Stage Manager 诊断探针",
+  "packages": [
+    {
+      "id": "glasssnap",
+      "name": "GlassSnap",
+      "version": "0.1.0",
+      "author": "Cue",
+      "description": "给 MilkyWay 窗口添加 iPad 边缘吸附、配对平铺和 Liquid Glass 标题栏。",
+      "section": "Tweaks",
+      "only": "bar",
+      "file": "packages/glasssnap-0.1.0.json",
+      "sha256": "ba633f180272445849d5cfdc787f737606a5ee12ef2fc13d5523842e46e5e6fb"
+    },
+    {
+      "id": "glasssnap-sm-probe",
+      "name": "GlassSnap Stage Manager Probe",
+      "version": "0.1.0",
+      "author": "Cue",
+      "description": "只读检查 Stage Manager 候选类与布局 selector；不执行吸附或修改窗口",
+      "section": "Tweaks",
+      "only": "bar",
+      "file": "packages/glasssnap-sm-probe-0.1.0.json",
+      "sha256": "0e3843708e6eae4e54d4938fd9f9d56a60e36dd7b4e0c238677fa2bb60935cd3"
+    }
+  ]
 }
