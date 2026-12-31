@@ -1,0 +1,17 @@
+{
+ "name": "GlassSnap",
+ "description": "适配 Jinsb + MilkyWay 的 iPad 窗口吸附与 Liquid Glass 标题栏",
+ "packages": [
+  {
+   "id": "glasssnap",
+   "name": "GlassSnap",
+   "version": "0.1.0",
+   "author": "Cue",
+   "description": "给 MilkyWay 窗口添加 iPad 边缘吸附、配对平铺和 Liquid Glass 标题栏。",
+   "section": "Tweaks",
+   "only": "bar",
+   "file": "packages/glasssnap-0.1.0.json",
+   "sha256": "ba633f180272445849d5cfdc787f737606a5ee12ef2fc13d5523842e46e5e6fb"
+  }
+ ]
+}
